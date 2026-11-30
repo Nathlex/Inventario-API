@@ -81,7 +81,6 @@ export class UserService {
         excludeExtraneousValues: true,
       });
     } catch (error) {
-      console.error('Error en findAll (con Depart):', error);
       // Si falla con Depart, intentar sin la relacion
       try {
         const users = await this.prismaShopic.user.findMany({
@@ -410,7 +409,6 @@ export class UserService {
         name: d.Name,
       }));
     } catch (error:any) {
-      console.error('Error en getDepartments:', error);
       throw new InternalServerErrorException({
         message: error.message || 'Error al obtener los departamentos',
       });
@@ -431,7 +429,6 @@ export class UserService {
         name: sd.Depart.Name,
       }));
     } catch (error:any) {
-      console.error('Error en getDepartmentsBySite:', error);
       throw new InternalServerErrorException({
         message: error.message || 'Error al obtener los departamentos por sitio',
       });
@@ -488,7 +485,6 @@ export class UserService {
         },
       };
     } catch (error) {
-      console.error('Error al obtener perfil de usuario:', error);
       return {
         success: false,
         message: 'Error al obtener el perfil del usuario',

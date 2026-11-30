@@ -7,7 +7,7 @@ export class PrismaShopic extends PrismaClient implements OnModuleInit {
     try {
       await this.$connect();
     } catch (error) {
-      console.log(error);
+      await this.$connect();
     }
   }
 }

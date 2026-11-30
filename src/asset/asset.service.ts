@@ -962,11 +962,10 @@ export class AssetService {
       message: `"${child.Name}" se removio exitosamente`,
     };
 
-    } catch (error: any){
-      if (error instanceof HttpException){
+    } catch (error: any) {
+      if (error instanceof HttpException) {
         throw error;
       }
-      console.error('[AssetService.unassignChild] Error en base de datos:', error);
       throw new InternalServerErrorException(
         'Ocurrió un error interno al intentar desasignar el activo del equipo',
       );
